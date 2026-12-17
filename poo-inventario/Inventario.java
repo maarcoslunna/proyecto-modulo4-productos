@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
+// Gestiona la colección de productos en memoria mediante un ArrayList
 public class Inventario {
     private final ArrayList<Producto> productos;
 
@@ -8,6 +9,7 @@ public class Inventario {
         this.productos = new ArrayList<>();
     }
 
+    // Agrega un producto si no es nulo y tiene precio y cantidad válidos
     public boolean agregarProducto(Producto producto) {
         if (producto == null) {
             System.out.println("No se puede agregar un producto nulo.");
@@ -21,6 +23,7 @@ public class Inventario {
         return true;
     }
 
+    // Muestra todos los productos del inventario usando polimorfismo
     public void mostrarProductos() {
         if (productos.isEmpty()) {
             System.out.println("El inventario está vacío.");
@@ -32,6 +35,7 @@ public class Inventario {
         }
     }
 
+    // Busca productos cuyo nombre contenga el texto indicado (ignorando mayúsculas)
     public List<Producto> buscarPorNombre(String nombreBuscado) {
         List<Producto> resultados = new ArrayList<>();
         if (nombreBuscado == null || nombreBuscado.trim().isEmpty()) {
@@ -39,13 +43,14 @@ public class Inventario {
         }
         String filtro = nombreBuscado.trim().toLowerCase();
         for (Producto producto : productos) {
-            if (producto.getNombre().toLowerCase().contains(filtro)) {
+            if (producto.getNombre() != null && producto.getNombre().toLowerCase().contains(filtro)) {
                 resultados.add(producto);
             }
         }
         return resultados;
     }
 
+    // Devuelve el producto con mayor cantidad disponible o null si el inventario está vacío
     public Producto obtenerMayorCantidad() {
         if (productos.isEmpty()) {
             return null;
